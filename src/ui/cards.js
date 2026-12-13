@@ -7,19 +7,17 @@ import { save } from '../core/save.js';
 import { rrect } from '../util/drawing.js';
 import { drawMiniCharacter } from '../player/draw.js';
 
-/* Shrinks the font size just enough that `text` fits inside `maxW`.
-   Leaves the size untouched if it already fits. */
 function fitFont(text, maxW, startSz, weight, family) {
   let sz = startSz;
   ctx.font = `${weight} ${sz}px ${family}`;
   while (sz > 7 && ctx.measureText(text).width > maxW) {
-    sz -= 0.5;
-    ctx.font = `${weight} ${sz}px ${family}`;
+    sz -= 0.5; ctx.font = `${weight} ${sz}px ${family}`;
   }
   return sz;
 }
 
 export function drawSceneCard(b, hovered) {
+  // ... (Keep your existing drawSceneCard code exactly as is) ...
   const { x, y, w, h } = b;
   const scene = SCENES[b.sceneKey];
   const unlocked = save.unlockedScenes[b.sceneKey];
@@ -70,8 +68,6 @@ export function drawSceneCard(b, hovered) {
     ctx.fillStyle = '#ffd24a';
     ctx.font = 'bold 42px system-ui, sans-serif';
     ctx.fillText('🔒', cx, y + bandH + 30);
-
-    /* Fit locked message to the (possibly narrow) card */
     const msg = 'COMPLETE PREVIOUS SCENE TO UNLOCK';
     fitFont(msg, w - 16, 11, 'bold', 'system-ui, sans-serif');
     ctx.fillStyle = 'rgba(255,235,200,0.85)';
@@ -81,12 +77,10 @@ export function drawSceneCard(b, hovered) {
     ctx.font = 'bold 32px system-ui, sans-serif';
     ctx.fillText(scene.icon, cx, y + bandH + 30);
 
-    /* Scene name — fit to width so 4-column layout doesn't clip */
     fitFont(scene.name, w - 20, 19, 'bold', 'Georgia, serif');
     ctx.fillStyle = scene.color;
     ctx.fillText(scene.name, cx, y + bandH + 62);
 
-    /* Subtitle */
     fitFont(scene.subtitle, w - 16, 12, 'italic', 'Georgia, serif');
     ctx.fillStyle = 'rgba(255,235,200,0.7)';
     ctx.fillText(scene.subtitle, cx, y + bandH + 82);
@@ -106,66 +100,47 @@ export function drawSceneCard(b, hovered) {
 }
 
 export function drawDiffCard(b, hovered) {
+  // ... (Keep your existing drawDiffCard code exactly as is) ...
   const { x, y, w, h } = b;
   const diff = DIFFICULTIES[b.diffKey];
   const cx = x + w / 2;
   const scale = hovered ? 1.035 : 1.0;
-
   ctx.save();
   ctx.translate(cx, y + h / 2); ctx.scale(scale, scale); ctx.translate(-cx, -(y + h / 2));
   if (hovered) { ctx.shadowColor = diff.color; ctx.shadowBlur = 40; }
   else { ctx.shadowColor = 'rgba(0,0,0,0.75)'; ctx.shadowBlur = 22; }
-
   const bg = ctx.createLinearGradient(0, y, 0, y + h);
   bg.addColorStop(0, 'rgba(48,20,16,0.98)');
   bg.addColorStop(0.55, 'rgba(26,10,14,0.98)');
   bg.addColorStop(1, 'rgba(14,5,10,0.99)');
   ctx.fillStyle = bg; rrect(x, y, w, h, 18); ctx.fill();
   ctx.shadowBlur = 0;
-
   ctx.save(); rrect(x, y, w, 8, 18); ctx.clip();
   const bar = ctx.createLinearGradient(x, 0, x + w, 0);
-  bar.addColorStop(0, diff.color);
-  bar.addColorStop(1, `rgba(${diff.colorRGB},0.5)`);
-  ctx.fillStyle = bar;
-  ctx.fillRect(x, y, w, 8);
-  ctx.restore();
-
+  bar.addColorStop(0, diff.color); bar.addColorStop(1, `rgba(${diff.colorRGB},0.5)`);
+  ctx.fillStyle = bar; ctx.fillRect(x, y, w, 8); ctx.restore();
   ctx.strokeStyle = hovered ? diff.color : 'rgba(255,210,90,0.42)';
   ctx.lineWidth = hovered ? 2.6 : 1.6;
   rrect(x, y, w, h, 18); ctx.stroke();
-
   const iconCY = y + 62;
   const halo = ctx.createRadialGradient(cx, iconCY, 4, cx, iconCY, 44);
   halo.addColorStop(0, `rgba(${diff.colorRGB},0.30)`);
   halo.addColorStop(1, `rgba(${diff.colorRGB},0)`);
-  ctx.fillStyle = halo;
-  ctx.beginPath(); ctx.arc(cx, iconCY, 44, 0, Math.PI * 2); ctx.fill();
-  ctx.fillStyle = `rgba(${diff.colorRGB},0.16)`;
-  ctx.beginPath(); ctx.arc(cx, iconCY, 30, 0, Math.PI * 2); ctx.fill();
-  ctx.strokeStyle = diff.color; ctx.lineWidth = 1.8;
-  ctx.beginPath(); ctx.arc(cx, iconCY, 30, 0, Math.PI * 2); ctx.stroke();
-  ctx.fillStyle = diff.color;
-  ctx.font = 'bold 30px system-ui, sans-serif';
+  ctx.fillStyle = halo; ctx.beginPath(); ctx.arc(cx, iconCY, 44, 0, Math.PI * 2); ctx.fill();
+  ctx.fillStyle = `rgba(${diff.colorRGB},0.16)`; ctx.beginPath(); ctx.arc(cx, iconCY, 30, 0, Math.PI * 2); ctx.fill();
+  ctx.strokeStyle = diff.color; ctx.lineWidth = 1.8; ctx.beginPath(); ctx.arc(cx, iconCY, 30, 0, Math.PI * 2); ctx.stroke();
+  ctx.fillStyle = diff.color; ctx.font = 'bold 30px system-ui, sans-serif';
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillText(diff.icon, cx, iconCY + 1);
-
-  ctx.fillStyle = diff.color;
-  ctx.font = 'bold 24px Georgia, serif';
+  ctx.fillStyle = diff.color; ctx.font = 'bold 24px Georgia, serif';
   ctx.fillText(diff.name, cx, y + 128);
-
-  ctx.fillStyle = 'rgba(255,235,200,0.72)';
-  ctx.font = 'italic 12px Georgia, serif';
+  ctx.fillStyle = 'rgba(255,235,200,0.72)'; ctx.font = 'italic 12px Georgia, serif';
   ctx.fillText(diff.tagline, cx, y + 152);
-
   ctx.strokeStyle = `rgba(${diff.colorRGB},0.35)`; ctx.lineWidth = 1;
   ctx.beginPath(); ctx.moveTo(x + 40, y + 172); ctx.lineTo(x + w - 40, y + 172); ctx.stroke();
-
   const lines = diff.detail.split('\n');
-  ctx.fillStyle = 'rgba(255,240,215,0.88)';
-  ctx.font = '13px system-ui, sans-serif';
+  ctx.fillStyle = 'rgba(255,240,215,0.88)'; ctx.font = '13px system-ui, sans-serif';
   for (let i = 0; i < lines.length; i++) ctx.fillText(lines[i], cx, y + 196 + i * 19);
-
   const dotY = y + h - 34, dotR = 7, dotSpacing = 22;
   const startX = cx - dotSpacing;
   for (let i = 0; i < 3; i++) {
@@ -175,8 +150,7 @@ export function drawDiffCard(b, hovered) {
       const gg = ctx.createRadialGradient(dx, dotY, 1, dx, dotY, dotR * 2);
       gg.addColorStop(0, `rgba(${diff.colorRGB},0.55)`);
       gg.addColorStop(1, `rgba(${diff.colorRGB},0)`);
-      ctx.fillStyle = gg;
-      ctx.beginPath(); ctx.arc(dx, dotY, dotR * 2, 0, Math.PI * 2); ctx.fill();
+      ctx.fillStyle = gg; ctx.beginPath(); ctx.arc(dx, dotY, dotR * 2, 0, Math.PI * 2); ctx.fill();
     }
     ctx.fillStyle = filled ? diff.color : 'rgba(255,255,255,0.10)';
     ctx.beginPath(); ctx.arc(dx, dotY, dotR, 0, Math.PI * 2); ctx.fill();
@@ -211,33 +185,33 @@ export function drawOutfitCard(b, hovered) {
     rrect(x + 4, y + 4, w - 8, h - 8, 10); ctx.stroke();
   }
 
-  /* Character on the left */
-  drawMiniCharacter(x + 45, y + h / 2 + 6, outfit, 1.15);
+  /* Adjusted for 210px width */
+  drawMiniCharacter(x + 38, y + h / 2 + 4, outfit, 1.05);
 
   /* Divider */
   ctx.strokeStyle = 'rgba(255,210,90,0.15)';
   ctx.beginPath();
-  ctx.moveTo(x + 85, y + 14);
-  ctx.lineTo(x + 85, y + h - 14);
+  ctx.moveTo(x + 74, y + 14);
+  ctx.lineTo(x + 74, y + h - 14);
   ctx.stroke();
 
   /* Name */
   ctx.fillStyle = '#ffd24a';
-  ctx.font = 'bold 13px Georgia, serif';
+  ctx.font = 'bold 12px Georgia, serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(outfit.name, x + 98, y + 24);
+  ctx.fillText(outfit.name, x + 84, y + 24);
 
   /* Swatches */
-  const swatchY = y + 50;
-  const swatchGap = 22;
+  const swatchY = y + 48;
+  const swatchGap = 20;
   ctx.fillStyle = outfit.swatch1;
-  ctx.beginPath(); ctx.arc(x + 108, swatchY, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + 96, swatchY, 6.5, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.arc(x + 108, swatchY, 7, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x + 96, swatchY, 6.5, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = outfit.swatch2;
-  ctx.beginPath(); ctx.arc(x + 108 + swatchGap, swatchY, 7, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x + 108 + swatchGap, swatchY, 7, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x + 96 + swatchGap, swatchY, 6.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + 96 + swatchGap, swatchY, 6.5, 0, Math.PI * 2); ctx.stroke();
 
   /* Status pill */
   let statusText, statusColor, statusBg;
@@ -251,20 +225,20 @@ export function drawOutfitCard(b, hovered) {
     statusText = 'NEED ' + (outfit.cost - save.coins); statusColor = '#ff8a8a'; statusBg = 'rgba(140,40,40,0.35)';
   }
 
-  ctx.font = 'bold 10.5px system-ui, sans-serif';
-  const tw = ctx.measureText(statusText).width + 20;
-  const statusY = y + h - 22;
-  const statusX = x + 98;
+  ctx.font = 'bold 10px system-ui, sans-serif';
+  const tw = ctx.measureText(statusText).width + 16;
+  const statusY = y + h - 20;
+  const statusX = x + 84;
 
   ctx.fillStyle = statusBg;
-  rrect(statusX, statusY - 11, tw, 22, 11); ctx.fill();
+  rrect(statusX, statusY - 10, tw, 20, 10); ctx.fill();
   ctx.strokeStyle = statusColor; ctx.lineWidth = 1;
-  rrect(statusX, statusY - 11, tw, 22, 11); ctx.stroke();
+  rrect(statusX, statusY - 10, tw, 20, 10); ctx.stroke();
 
   ctx.fillStyle = statusColor;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(statusText, statusX + 10, statusY + 1);
+  ctx.fillText(statusText, statusX + 8, statusY + 1);
 
   ctx.restore();
 }
