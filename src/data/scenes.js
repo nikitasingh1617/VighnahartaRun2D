@@ -40,7 +40,21 @@ export const SCENES = {
     ambient: 'embers', ambientColors: [[255,150,60],[255,200,90]], ambientCount: 60,
     fogTint: 'rgba(255,150,80,0.06)',
     obstacles: { ground: ['claypot','garland','lowwall','diya'], air: ['bat','sparkler'] }
+  },
+  christmas: {
+    key: 'christmas', name: 'SILENT NIGHT', subtitle: 'Carols by the great tree',
+    icon: '🎄', color: '#ff5a5a', colorRGB: '255,90,90', scoreMult: 1.45,
+    skyStops: [[0,'#020512'],[0.26,'#061029'],[0.50,'#0c1f43'],[0.72,'#14325a'],[0.88,'#1d4468'],[1,'#2b1b2e']],
+    horizonGlow: 'rgba(120,200,255,0.20)',
+    celestial: 'moon', hasStars: true, cloudTint: 'frost',
+    houseA: '#16233a', houseB: '#0a1020', roofA: '#2a3d5c', roofB: '#16233a',
+    winWarm: '255,196,120', winCool: '170,225,255',
+    roadStops: [[0,'#3d4a63'],[0.30,'#26314a'],[1,'#111726']],
+    groundStops: [[0,'#1a2438'],[1,'#2b3a52']],
+    ambient: 'snow', ambientColors: [[255,255,255],[210,235,255]], ambientCount: 400,
+    fogTint: 'rgba(160,200,255,0.05)',
+    obstacles: { ground: ['snowman','giftpile','sled','candycane'], air: ['snowball','star'] }
   }
 };
 
-export const SCENE_ORDER = ['night', 'day', 'evening'];
+export const SCENE_ORDER = ['night', 'day', 'evening', 'christmas'];

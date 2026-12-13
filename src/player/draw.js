@@ -8,6 +8,7 @@ import {
   drawHairStyle, drawKurtaPattern, drawNecklace,
   drawEarrings, drawCharacterGlow
 } from './accessories.js';
+import { drawSantaHat, drawSantaBeard, drawKurtaSnowflakes } from './christmasOutfit.js';
 
 function outfit() {
   return OUTFITS[save.selectedOutfit] || OUTFITS.classic;
@@ -58,6 +59,7 @@ export function drawMiniCharacter(cx, cy, o, scale) {
   ctx.beginPath(); ctx.moveTo(-11, -2); ctx.lineTo(11, -2); ctx.stroke();
 
   drawKurtaPattern(ctx, -8, -30, 16, 28, o.pattern, o.accentColor);
+  if (o.pattern === 'snowflakes') drawKurtaSnowflakes(-8, -30, 16, 28);
 
   if (o.hasNecklace) drawNecklace(ctx, 0, -30, o.accentColor);
 
@@ -85,6 +87,7 @@ export function drawMiniCharacter(cx, cy, o, scale) {
   ctx.fill();
 
   drawHairStyle(ctx, 0, -40, 9, o.hairStyle, o.accentColor, o.hair);
+  if (o.hairStyle === 'santaHat') drawSantaHat(0, -40, 9);
 
   if (o.hasEarrings) drawEarrings(ctx, 0, -40, 9, o.accentColor);
 
@@ -108,6 +111,8 @@ export function drawMiniCharacter(cx, cy, o, scale) {
   ctx.fillStyle = 'rgba(230,120,120,0.35)';
   ctx.beginPath(); ctx.arc(-5, -37, 2, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(6, -37, 2, 0, Math.PI * 2); ctx.fill();
+
+  if (o.hairStyle === 'santaHat') drawSantaBeard(0, -40, 9);
 
   ctx.restore();
 }
@@ -186,6 +191,7 @@ export function drawPlayer() {
   ctx.beginPath(); ctx.moveTo(-10, -62); ctx.lineTo(10, -62); ctx.stroke();
 
   drawKurtaPattern(ctx, -10, -62, 20, 38, o.pattern, o.accentColor);
+  if (o.pattern === 'snowflakes') drawKurtaSnowflakes(-10, -62, 20, 38);
 
   if (o.hasNecklace) drawNecklace(ctx, 0, -60, o.accentColor);
 
@@ -238,6 +244,7 @@ export function drawPlayer() {
   ctx.fill();
 
   drawHairStyle(ctx, 0, -77, 13, o.hairStyle, o.accentColor, o.hair);
+  if (o.hairStyle === 'santaHat') drawSantaHat(0, -77, 13);
 
   if (o.hasEarrings) drawEarrings(ctx, 0, -77, 13, o.accentColor);
 
@@ -261,6 +268,8 @@ export function drawPlayer() {
   ctx.fillStyle = 'rgba(230,120,120,0.35)';
   ctx.beginPath(); ctx.arc(-8, -73, 3, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(9, -73, 3, 0, Math.PI * 2); ctx.fill();
+
+  if (o.hairStyle === 'santaHat') drawSantaBeard(0, -77, 13);
 
   ctx.restore();
 }
@@ -321,6 +330,7 @@ export function drawPlayerPooja(x, y) {
   ctx.beginPath(); ctx.moveTo(-14, -12); ctx.lineTo(14, -12); ctx.stroke();
 
   drawKurtaPattern(ctx, -11, -58, 22, 46, o.pattern, o.accentColor);
+  if (o.pattern === 'snowflakes') drawKurtaSnowflakes(-11, -58, 22, 46);
 
   if (o.hasNecklace) drawNecklace(ctx, 0, -56, o.accentColor);
 
@@ -351,6 +361,7 @@ export function drawPlayerPooja(x, y) {
   ctx.fill();
 
   drawHairStyle(ctx, 0, -73, 13, o.hairStyle, o.accentColor, o.hair);
+  if (o.hairStyle === 'santaHat') drawSantaHat(0, -73, 13);
 
   if (o.hasEarrings) drawEarrings(ctx, 0, -73, 13, o.accentColor);
 
@@ -375,6 +386,8 @@ export function drawPlayerPooja(x, y) {
   ctx.fillStyle = 'rgba(230,120,120,0.35)';
   ctx.beginPath(); ctx.arc(-8, -69, 3, 0, Math.PI * 2); ctx.fill();
   ctx.beginPath(); ctx.arc(9, -69, 3, 0, Math.PI * 2); ctx.fill();
+
+  if (o.hairStyle === 'santaHat') drawSantaBeard(0, -73, 13);
 
   /* Aura */
   if (t > 0.5) {

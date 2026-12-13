@@ -12,8 +12,9 @@ export const save = {
   nameLocked: false,
   /* One-time tutorial shown before the very first run */
   tutorialDone: false,
-  unlockedScenes: { night: true, day: false, evening: false },
-  bestScores: { night: 0, day: 0, evening: 0 },
+  /* christmas is always unlocked; the other three gate each other */
+  unlockedScenes: { night: true, day: false, evening: false, christmas: true },
+  bestScores: { night: 0, day: 0, evening: 0, christmas: 0 },
   coins: 0,
   ownedOutfits: ['classic'],
   selectedOutfit: 'classic',
@@ -78,6 +79,10 @@ export function loadSave() {
       migrateLeaderboard();
       persistSave();
     }
+
+    /* Christmas is always unlocked — a stale `false` in an old save must not
+       re-lock it. Force it back after the Object.assign above. */
+    save.unlockedScenes.christmas = true;
   } catch (e) {}
 }
 

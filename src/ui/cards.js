@@ -7,6 +7,18 @@ import { save } from '../core/save.js';
 import { rrect } from '../util/drawing.js';
 import { drawMiniCharacter } from '../player/draw.js';
 
+/* Shrinks the font size just enough that `text` fits inside `maxW`.
+   Leaves the size untouched if it already fits. */
+function fitFont(text, maxW, startSz, weight, family) {
+  let sz = startSz;
+  ctx.font = `${weight} ${sz}px ${family}`;
+  while (sz > 7 && ctx.measureText(text).width > maxW) {
+    sz -= 0.5;
+    ctx.font = `${weight} ${sz}px ${family}`;
+  }
+  return sz;
+}
+
 export function drawSceneCard(b, hovered) {
   const { x, y, w, h } = b;
   const scene = SCENES[b.sceneKey];
@@ -49,28 +61,34 @@ export function drawSceneCard(b, hovered) {
   ctx.lineWidth = (hovered && unlocked) ? 2.6 : 1.6;
   rrect(x, y, w, h, 18); ctx.stroke();
 
+  ctx.textAlign = 'center';
+  ctx.textBaseline = 'middle';
+
   if (!unlocked) {
     ctx.fillStyle = 'rgba(0,0,0,0.62)';
     rrect(x, y, w, h, 18); ctx.fill();
     ctx.fillStyle = '#ffd24a';
     ctx.font = 'bold 42px system-ui, sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText('🔒', cx, y + bandH + 30);
+
+    /* Fit locked message to the (possibly narrow) card */
+    const msg = 'COMPLETE PREVIOUS SCENE TO UNLOCK';
+    fitFont(msg, w - 16, 11, 'bold', 'system-ui, sans-serif');
     ctx.fillStyle = 'rgba(255,235,200,0.85)';
-    ctx.font = 'bold 11px system-ui, sans-serif';
-    ctx.fillText('COMPLETE PREVIOUS SCENE TO UNLOCK', cx, y + h - 30);
+    ctx.fillText(msg, cx, y + h - 30);
   } else {
     ctx.fillStyle = scene.color;
     ctx.font = 'bold 32px system-ui, sans-serif';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
     ctx.fillText(scene.icon, cx, y + bandH + 30);
 
+    /* Scene name — fit to width so 4-column layout doesn't clip */
+    fitFont(scene.name, w - 20, 19, 'bold', 'Georgia, serif');
     ctx.fillStyle = scene.color;
-    ctx.font = 'bold 19px Georgia, serif';
     ctx.fillText(scene.name, cx, y + bandH + 62);
 
+    /* Subtitle */
+    fitFont(scene.subtitle, w - 16, 12, 'italic', 'Georgia, serif');
     ctx.fillStyle = 'rgba(255,235,200,0.7)';
-    ctx.font = 'italic 12px Georgia, serif';
     ctx.fillText(scene.subtitle, cx, y + bandH + 82);
 
     ctx.fillStyle = 'rgba(255,210,74,0.85)';

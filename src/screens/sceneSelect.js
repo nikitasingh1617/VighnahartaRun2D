@@ -35,6 +35,6 @@ export function drawSceneSelectScreen() {
   ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
   ctx.fillStyle = 'rgba(255,235,190,0.45)';
   ctx.font = '12px system-ui, sans-serif';
-  ctx.fillText('Tip: press  1 · 2 · 3  to choose quickly', W/2, H - 16);
+  ctx.fillText('Tip: press  1 · 2 · 3 · 4  to choose quickly', W/2, H - 16);
   ctx.restore();
 }

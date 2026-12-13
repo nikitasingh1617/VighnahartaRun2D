@@ -179,14 +179,31 @@ function getBaseButtons() {
     }];
   }
   if (state.mode === 'sceneSelect') {
-    const cw = 260, chh = 270;
-    const gap = (W - cw * 3) / 4;
-    return [
-      { id:'scene-night',   card:true, sceneKey:'night',   x: gap,             y:140, w:cw, h:chh },
-      { id:'scene-day',     card:true, sceneKey:'day',     x: gap*2 + cw,      y:140, w:cw, h:chh },
-      { id:'scene-evening', card:true, sceneKey:'evening', x: gap*3 + cw*2,    y:140, w:cw, h:chh },
-      { id:'scene-back',    label:'BACK', x: cx-110, y:462, w:220, h:42, accent:'#ffd24a' }
-    ];
+    /* ── Dynamic layout driven by SCENE_ORDER ───────────────────
+       Works for 3 scenes, 4 scenes, or more. Cards auto-shrink
+       to fit while keeping a comfortable minimum gap.            */
+    const count   = SCENE_ORDER.length;
+    const chh     = 270;
+    const gapX    = 24;
+    const marginX = 40;
+    const usableW = W - marginX * 2 - gapX * (count - 1);
+    const cw      = Math.max(160, Math.min(260, Math.floor(usableW / count)));
+    const totalW  = cw * count + gapX * (count - 1);
+    const startX  = (W - totalW) / 2;
+
+    const list = [];
+    for (let i = 0; i < count; i++) {
+      const key = SCENE_ORDER[i];
+      list.push({
+        id: 'scene-' + key,
+        card: true,
+        sceneKey: key,
+        x: startX + i * (cw + gapX),
+        y: 140, w: cw, h: chh
+      });
+    }
+    list.push({ id:'scene-back', label:'BACK', x: cx-110, y:462, w:220, h:42, accent:'#ffd24a' });
+    return list;
   }
   if (state.mode === 'diffSelect') {
     const cw = 260, chh = 270;
@@ -277,7 +294,7 @@ function getBaseButtons() {
       btns.push({ id:'win-menu',  label:'MAIN MENU',  x: cx+140, y:478, w:240, h:50, accent:'#7ee0ff' });
     } else {
       btns.push({ id:'win-again', label:'PLAY AGAIN', x: cx-280, y:478, w:260, h:50, accent:'#ffd24a' });
-      btns.push({ id:'win-menu',  label:'MAIN MENU',  x: cx+20, y:478, w:260, h:50, accent:'#7ee0ff' });
+      btns.push({ id:'win-menu',  label:'MAIN MENU',  x: cx+20,  y:478, w:260, h:50, accent:'#7ee0ff' });
     }
     return btns;
   }

@@ -53,12 +53,14 @@ export function drawParticles() {
 
 export function initAmbient() {
   const scene = SCENES[state.scene];
+  const isSnow = scene.ambient === 'snow';
   ambient.length = 0;
   for (let i = 0; i < scene.ambientCount; i++) {
     const col = scene.ambientColors[Math.floor(Math.random() * scene.ambientColors.length)];
     ambient.push({
       x: Math.random() * 1000, // will be spread
-      y: GROUND_Y - 40 - Math.random() * 260,
+      y: isSnow ? (-100 + Math.random() * 620)
+                : (GROUND_Y - 40 - Math.random() * 260),
       r: 0.7 + Math.random() * 1.8,
       phase: Math.random() * Math.PI * 2,
       speed: 0.4 + Math.random() * 1.0,
@@ -73,6 +75,17 @@ export function initAmbient() {
 export function updateAmbient(dt) {
   for (const f of ambient) {
     f.phase += dt * f.speed;
+
+    if (f.type === 'snow') {
+      f.y += (14 + f.speed * 34) * dt;
+      f.x += Math.sin(f.phase * 0.9) * f.drift * dt * 1.4;
+      if (f.y > GROUND_Y + 6) {
+        f.y = -140 - Math.random() * 130;
+        f.x = Math.random() * 8000;
+      }
+      continue;
+    }
+
     if (f.type === 'embers') {
       f.y -= 18 * dt;
       f.x += Math.sin(f.phase * 0.7) * f.drift * dt;
@@ -88,6 +101,15 @@ export function drawAmbient() {
   for (const f of ambient) {
     const a = 0.35 + 0.65 * Math.abs(Math.sin(f.phase));
     const col = f.col.join(',');
+
+    if (f.type === 'snow') {
+      ctx.globalAlpha = a * 0.92;
+      ctx.fillStyle = `rgb(${col})`;
+      ctx.beginPath(); ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2); ctx.fill();
+      ctx.globalAlpha = 1;
+      continue;
+    }
+
     if (f.type === 'butterflies') {
       ctx.save();
       ctx.translate(f.x, f.y);

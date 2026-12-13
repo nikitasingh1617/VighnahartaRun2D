@@ -1,9 +1,11 @@
 import { ctx, cvs, W, H } from './core/canvas.js';
 import { state, camera, world, ui } from './core/state.js';
+import { GROUND_Y } from './core/config.js';
 import { SCENES } from './data/scenes.js';
 
 import { drawSky, drawCelestial, drawClouds, drawStars, drawHouses, drawDistantGround, drawRoad } from './world/background.js';
 import { drawPandal } from './world/pandal.js';
+import { drawChristmasTree } from './world/christmasTree.js';
 import { drawStartTable, drawInteractPrompt } from './world/props.js';
 import { drawObstacles } from './world/obstacles.js';
 import { drawAmbient, drawParticles } from './world/particles.js';
@@ -72,7 +74,8 @@ export function draw() {
   ctx.translate(-Math.round(camera.x * sx) / sx, 0);
   drawStartTable();
   drawInteractPrompt();
-  drawPandal();
+  if (state.scene === 'christmas') drawChristmasTree(world.placeX + 180, GROUND_Y);
+  else                             drawPandal();
   drawObstacles();
   drawCoins();
   drawAmbient();

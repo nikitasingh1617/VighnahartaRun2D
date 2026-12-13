@@ -46,5 +46,13 @@ export const OUTFITS = {
     skin:'#e0a878', skinLight:'#f0b98a', swatch1:'#8a5cff', swatch2:'#c8b8ff',
     hairStyle:'crescent', accentColor:'#c8b8ff', hasNecklace:true, hasEarrings:false,
     pattern:'stars', glow:'rgba(200,180,255,0.45)'
+  },
+  santa: {
+    key:'santa', name:'SECRET SANTA', cost:2500,
+    kurtaTop:'#e02b2b', kurtaBot:'#a31010', kurtaHem:'#fff8f0',
+    kurtaShade:'rgba(110,0,0,0.30)', hair:'#f2ede4', tilak:'#ffffff',
+    skin:'#e0a878', skinLight:'#f0b98a', swatch1:'#e02b2b', swatch2:'#fff8f0',
+    hairStyle:'santaHat', accentColor:'#fff8f0', hasNecklace:false, hasEarrings:false,
+    pattern:'snowflakes', glow:'rgba(255,80,80,0.35)'
   }
 };

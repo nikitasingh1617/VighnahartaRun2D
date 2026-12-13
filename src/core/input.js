@@ -159,9 +159,10 @@ export function installInput() {
     }
     if (state.mode === 'sceneSelect') {
       if (k === 'Escape' || k === 'Backspace') { goBack(); return; }
-      if (k === '1' && save.unlockedScenes.night)   { state.scene = 'night'; state.mode = 'diffSelect'; return; }
-      if (k === '2' && save.unlockedScenes.day)     { state.scene = 'day';   state.mode = 'diffSelect'; return; }
-      if (k === '3' && save.unlockedScenes.evening) { state.scene = 'evening'; state.mode = 'diffSelect'; return; }
+      if (k === '1' && save.unlockedScenes.night)     { state.scene = 'night';     state.mode = 'diffSelect'; return; }
+      if (k === '2' && save.unlockedScenes.day)       { state.scene = 'day';       state.mode = 'diffSelect'; return; }
+      if (k === '3' && save.unlockedScenes.evening)   { state.scene = 'evening';   state.mode = 'diffSelect'; return; }
+      if (k === '4' && save.unlockedScenes?.christmas) { state.scene = 'christmas'; state.mode = 'diffSelect'; return; }
       return;
     }
     if (state.mode === 'diffSelect') {

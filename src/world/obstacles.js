@@ -4,6 +4,10 @@ import { GROUND_Y, PLATE_X } from '../core/config.js';
 import { SCENES } from '../data/scenes.js';
 import { DIFFICULTIES } from '../data/difficulties.js';
 import { drawDiya } from './props.js';
+import {
+  drawSnowman, drawGiftPile, drawSled, drawCandyCane,
+  drawSnowball, drawStarOrnament
+} from './obstaclesChristmas.js';
 
 export const obstacles = [];
 
@@ -62,6 +66,14 @@ export function drawObstacles() {
       case 'butterfly':  drawButterfly(o); break;
       case 'kite':       drawKite(o); break;
       case 'sparkler':   drawSparkler(o); break;
+
+      /* --- christmas --- */
+      case 'snowman':    drawSnowman(o); break;
+      case 'giftpile':   drawGiftPile(o); break;
+      case 'sled':       drawSled(o); break;
+      case 'candycane':  drawCandyCane(o); break;
+      case 'snowball':   drawSnowball(o); break;
+      case 'star':       drawStarOrnament(o); break;
     }
   }
 }
