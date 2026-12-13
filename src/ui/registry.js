@@ -162,20 +162,17 @@ function getBaseButtons() {
     ];
   }
   if (state.mode === 'shop') {
-    /* ── 4-COLUMN GRID FIX ────────────────────────────────
-       Fits 8 outfits (2 rows of 4) on the 540px screen.
-       Currently you have 7 outfits, so it fits perfectly. */
-    const btns = [{ id:'shop-back', label:'BACK TO MENU', x: cx-160, y:470, w:320, h:44, accent:'#ffd24a' }];
-    const cols = 4, cardW = 210, cardH = 135;
-    const gapX = 20;
-    const startX = (W - (cols * cardW + (cols - 1) * gapX)) / 2;
-    const startY = 130, rowGap = 16;
+    /* Restored Old 3-Column UI, scaled height to fit 7 outfits */
+    const btns = [{ id:'shop-back', label:'BACK TO MENU', x: cx-160, y:480, w:320, h:44, accent:'#ffd24a' }];
+    const cols = 3, cardW = 280, cardH = 115;
+    const gapX = (W - cardW * cols) / 4;
+    const startY = 90, rowGap = 12;
     const keys = Object.keys(OUTFITS);
     for (let i = 0; i < keys.length; i++) {
       const col = i % cols, row = Math.floor(i / cols);
       btns.push({
         id: 'outfit-' + keys[i], outfitCard: true, outfitKey: keys[i],
-        x: startX + col * (cardW + gapX),
+        x: gapX + col * (cardW + gapX),
         y: startY + row * (cardH + rowGap),
         w: cardW, h: cardH
       });
@@ -251,6 +248,7 @@ export function handleButton(id) {
   playClick();
   if (id === 'nav-back') { goBack(); return; }
   if (id === 'mute-toggle') { const nowMuted = toggleMute(); state.muteToastMsg = nowMuted ? 'SOUND OFF' : 'SOUND ON'; state.muteToast = 1.6; return; }
+  
   if (id === 'confirm-purchase') {
     const key = state.pendingPurchase;
     if (key) {
@@ -276,6 +274,7 @@ export function handleButton(id) {
   if (id === 'user-refresh') { refreshUserData(true); return; }
   if (id === 'user-back') { state.mode = 'menu'; return; }
   if (id === 'lb-refresh') { refreshLeaderboard(true); return; }
+  
   if (id.startsWith('scene-')) {
     const key = id.replace('scene-', '');
     if (!save.unlockedScenes[key]) return;
@@ -285,14 +284,23 @@ export function handleButton(id) {
   if (id === 'name-go') { confirmName(); return; }
   if (id === 'tut-next') { nextTutorialPage(); return; }
   if (id === 'tut-skip') { finishTutorial(); return; }
+  
   if (id.startsWith('outfit-')) {
     const key = id.replace('outfit-', '');
     const outfit = OUTFITS[key];
     if (!outfit) return;
-    if (save.ownedOutfits.includes(key)) { save.selectedOutfit = key; persistSave(); }
-    else if (save.coins >= outfit.cost) { state.pendingPurchase = key; }
+    if (save.ownedOutfits.includes(key)) {
+      save.selectedOutfit = key; persistSave();
+    } else if (outfit.cost === 0) {
+      /* Auto-claim free outfits without modal */
+      save.ownedOutfits.push(key); save.selectedOutfit = key;
+      persistSave();
+    } else if (save.coins >= outfit.cost) {
+      state.pendingPurchase = key;
+    }
     return;
   }
+  
   if (id === 'resume') { state.mode = 'playing'; return; }
   if (id === 'restart') { initAudio(); state.delivered = 0; import('../gameplay/rounds.js').then(m => m.startRound(1)); return; }
   if (id === 'quit') { state.mode = 'menu'; return; }

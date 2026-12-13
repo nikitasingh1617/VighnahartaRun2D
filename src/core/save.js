@@ -8,22 +8,17 @@ const OLD_KEYS = ['vighanharta_save_v1', 'vighanharta_cloud_cache'];
 
 export const save = {
   playerName: '',
-  /* Once true the name is permanent — it can never be edited again */
   nameLocked: false,
-  /* One-time tutorial shown before the very first run */
   tutorialDone: false,
-  /* christmas is always unlocked; the other three gate each other */
   unlockedScenes: { night: true, day: false, evening: false, christmas: true },
   bestScores: { night: 0, day: 0, evening: 0, christmas: 0 },
   coins: 0,
-  ownedOutfits: ['classic'],
+  ownedOutfits: ['classic', 'santa'],
   selectedOutfit: 'classic',
   leaderboard: [],
-  /* Lifetime stats per player, keyed by lower-case name (shown on the User page) */
   stats: {},
 };
 
-/* Stats for one player name (or null if they haven't finished a run yet) */
 export function getPlayerStats(name) {
   const key = String(name || '').trim().toLowerCase();
   if (!key) return null;
@@ -33,9 +28,7 @@ export function getPlayerStats(name) {
 function migrateLeaderboard() {
   const seen = new Map();
   for (const e of save.leaderboard) {
-    const rawScore = Number.isFinite(e.score) && e.score > 0
-      ? e.score
-      : (Number.isFinite(e.meters) ? e.meters : 0);
+    const rawScore = Number.isFinite(e.score) && e.score > 0 ? e.score : (Number.isFinite(e.meters) ? e.meters : 0);
     const entry = {
       name: e.name || 'Anonymous',
       score: rawScore,
@@ -47,13 +40,9 @@ function migrateLeaderboard() {
       date: e.date || new Date().toLocaleDateString()
     };
     const existing = seen.get(entry.name);
-    if (!existing || entry.score > existing.score) {
-      seen.set(entry.name, entry);
-    }
+    if (!existing || entry.score > existing.score) seen.set(entry.name, entry);
   }
-  save.leaderboard = Array.from(seen.values())
-    .sort((a, b) => b.score - a.score)
-    .slice(0, 10);
+  save.leaderboard = Array.from(seen.values()).sort((a, b) => b.score - a.score).slice(0, 10);
 }
 
 export function loadSave() {
@@ -62,10 +51,7 @@ export function loadSave() {
     if (!raw) return;
     const p = JSON.parse(raw);
     if (typeof p.playerName === 'string') save.playerName = p.playerName;
-    /* Older saves have no flag: a stored name means the player already chose one */
-    save.nameLocked = typeof p.nameLocked === 'boolean'
-      ? p.nameLocked
-      : save.playerName.trim().length > 0;
+    save.nameLocked = typeof p.nameLocked === 'boolean' ? p.nameLocked : save.playerName.trim().length > 0;
     if (!save.playerName.trim()) save.nameLocked = false;
     if (p.tutorialDone === true) save.tutorialDone = true;
     if (p.unlockedScenes) Object.assign(save.unlockedScenes, p.unlockedScenes);
@@ -80,9 +66,9 @@ export function loadSave() {
       persistSave();
     }
 
-    /* Christmas is always unlocked — a stale `false` in an old save must not
-       re-lock it. Force it back after the Object.assign above. */
+    /* Ensure christmas and santa are always unlocked/granted */
     save.unlockedScenes.christmas = true;
+    if (!save.ownedOutfits.includes('santa')) save.ownedOutfits.push('santa');
   } catch (e) {}
 }
 

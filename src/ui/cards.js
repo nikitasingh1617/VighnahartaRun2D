@@ -17,7 +17,6 @@ function fitFont(text, maxW, startSz, weight, family) {
 }
 
 export function drawSceneCard(b, hovered) {
-  // ... (Keep your existing drawSceneCard code exactly as is) ...
   const { x, y, w, h } = b;
   const scene = SCENES[b.sceneKey];
   const unlocked = save.unlockedScenes[b.sceneKey];
@@ -100,7 +99,6 @@ export function drawSceneCard(b, hovered) {
 }
 
 export function drawDiffCard(b, hovered) {
-  // ... (Keep your existing drawDiffCard code exactly as is) ...
   const { x, y, w, h } = b;
   const diff = DIFFICULTIES[b.diffKey];
   const cx = x + w / 2;
@@ -185,33 +183,33 @@ export function drawOutfitCard(b, hovered) {
     rrect(x + 4, y + 4, w - 8, h - 8, 10); ctx.stroke();
   }
 
-  /* Adjusted for 210px width */
-  drawMiniCharacter(x + 38, y + h / 2 + 4, outfit, 1.05);
+  /* Character on the left */
+  drawMiniCharacter(x + 45, y + h / 2 + 4, outfit, 1.0);
 
   /* Divider */
   ctx.strokeStyle = 'rgba(255,210,90,0.15)';
   ctx.beginPath();
-  ctx.moveTo(x + 74, y + 14);
-  ctx.lineTo(x + 74, y + h - 14);
+  ctx.moveTo(x + 85, y + 12);
+  ctx.lineTo(x + 85, y + h - 12);
   ctx.stroke();
 
   /* Name */
   ctx.fillStyle = '#ffd24a';
-  ctx.font = 'bold 12px Georgia, serif';
+  ctx.font = 'bold 13px Georgia, serif';
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(outfit.name, x + 84, y + 24);
+  ctx.fillText(outfit.name, x + 98, y + 22);
 
   /* Swatches */
-  const swatchY = y + 48;
-  const swatchGap = 20;
+  const swatchY = y + 44;
+  const swatchGap = 22;
   ctx.fillStyle = outfit.swatch1;
-  ctx.beginPath(); ctx.arc(x + 96, swatchY, 6.5, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + 108, swatchY, 7, 0, Math.PI * 2); ctx.fill();
   ctx.strokeStyle = 'rgba(0,0,0,0.5)'; ctx.lineWidth = 1.2;
-  ctx.beginPath(); ctx.arc(x + 96, swatchY, 6.5, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x + 108, swatchY, 7, 0, Math.PI * 2); ctx.stroke();
   ctx.fillStyle = outfit.swatch2;
-  ctx.beginPath(); ctx.arc(x + 96 + swatchGap, swatchY, 6.5, 0, Math.PI * 2); ctx.fill();
-  ctx.beginPath(); ctx.arc(x + 96 + swatchGap, swatchY, 6.5, 0, Math.PI * 2); ctx.stroke();
+  ctx.beginPath(); ctx.arc(x + 108 + swatchGap, swatchY, 7, 0, Math.PI * 2); ctx.fill();
+  ctx.beginPath(); ctx.arc(x + 108 + swatchGap, swatchY, 7, 0, Math.PI * 2); ctx.stroke();
 
   /* Status pill */
   let statusText, statusColor, statusBg;
@@ -219,16 +217,18 @@ export function drawOutfitCard(b, hovered) {
     statusText = '✓ EQUIPPED'; statusColor = '#a8e6a0'; statusBg = 'rgba(60,120,60,0.35)';
   } else if (owned) {
     statusText = 'TAP TO EQUIP'; statusColor = '#7ee0ff'; statusBg = 'rgba(40,90,140,0.35)';
+  } else if (outfit.cost === 0) {
+    statusText = 'FREE'; statusColor = '#ffd24a'; statusBg = 'rgba(140,90,20,0.4)';
   } else if (canAfford) {
     statusText = 'BUY · ' + outfit.cost + ' 🪙'; statusColor = '#ffd24a'; statusBg = 'rgba(140,90,20,0.4)';
   } else {
     statusText = 'NEED ' + (outfit.cost - save.coins); statusColor = '#ff8a8a'; statusBg = 'rgba(140,40,40,0.35)';
   }
 
-  ctx.font = 'bold 10px system-ui, sans-serif';
-  const tw = ctx.measureText(statusText).width + 16;
-  const statusY = y + h - 20;
-  const statusX = x + 84;
+  ctx.font = 'bold 10.5px system-ui, sans-serif';
+  const tw = ctx.measureText(statusText).width + 20;
+  const statusY = y + h - 18;
+  const statusX = x + 98;
 
   ctx.fillStyle = statusBg;
   rrect(statusX, statusY - 10, tw, 20, 10); ctx.fill();
@@ -238,7 +238,7 @@ export function drawOutfitCard(b, hovered) {
   ctx.fillStyle = statusColor;
   ctx.textAlign = 'left';
   ctx.textBaseline = 'middle';
-  ctx.fillText(statusText, statusX + 8, statusY + 1);
+  ctx.fillText(statusText, statusX + 10, statusY + 1);
 
   ctx.restore();
 }

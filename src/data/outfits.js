@@ -48,7 +48,7 @@ export const OUTFITS = {
     pattern:'stars', glow:'rgba(200,180,255,0.45)'
   },
   santa: {
-    key:'santa', name:'SECRET SANTA', cost:2500,
+    key:'santa', name:'SECRET SANTA', cost:0,
     kurtaTop:'#e02b2b', kurtaBot:'#a31010', kurtaHem:'#fff8f0',
     kurtaShade:'rgba(110,0,0,0.30)', hair:'#f2ede4', tilak:'#ffffff',
     skin:'#e0a878', skinLight:'#f0b98a', swatch1:'#e02b2b', swatch2:'#fff8f0',
