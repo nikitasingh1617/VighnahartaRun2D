@@ -91,7 +91,7 @@ Web App URL, or set it to `null` to disable cloud and run purely local.
 
 The folder is a plain static site. Drop it anywhere:
 
-- **Vercel** — `vercel.com`, drag the folder, done.
+- **Vercel** — `vercel.com`, drag the folder, and it's done.
 - **Netlify** — same thing, drag and drop.
 - **GitHub Pages** — push to a repo, enable Pages in settings.
 - **Any web host** — upload the folder contents via FTP.
